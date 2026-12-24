@@ -1,0 +1,78 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    color-scheme: dark;
+  }
+
+  body {
+    @apply bg-pitch-950 text-slate-100 font-sans min-h-screen;
+    background-image:
+      radial-gradient(ellipse 80% 50% at 50% -20%, rgba(16, 185, 129, 0.08), transparent),
+      linear-gradient(180deg, #060a0e 0%, #091016 100%);
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-turf-400;
+  }
+}
+
+@layer utilities {
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .card-surface {
+    @apply bg-pitch-900/90 border border-pitch-700/70 rounded-xl shadow-lg shadow-black/25;
+  }
+
+  .input-field {
+    @apply w-full rounded-lg bg-pitch-850 border border-pitch-700 px-3.5 py-2.5 text-sm text-slate-100 placeholder-slate-500 transition-colors focus:border-turf-500 focus:outline-none focus:ring-1 focus:ring-turf-500/40;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg bg-turf-500 px-4 py-2.5 text-sm font-semibold text-pitch-950 transition-all hover:bg-turf-400 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg border border-pitch-600 bg-pitch-800 px-4 py-2.5 text-sm font-medium text-slate-100 transition-colors hover:border-turf-500/60 hover:bg-pitch-700 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: #2d4154 transparent;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    background-color: #2d4154;
+    border-radius: 9999px;
+  }
+}
+
+@keyframes livePulse {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(0.88);
+  }
+}
+
+.animate-live-pulse {
+  animation: livePulse 1.6s ease-in-out infinite;
+}
