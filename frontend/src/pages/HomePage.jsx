@@ -16,7 +16,7 @@ export default function HomePage() {
     setError('');
     try {
       const { data } = await api.get('/api/matches');
-      setMatches(data.matches || []);
+      setMatches(Array.isArray(data?.matches) ? data.matches : []);
     } catch (err) {
       setError(extractApiError(err, 'Unable to load live matches.'));
     } finally {

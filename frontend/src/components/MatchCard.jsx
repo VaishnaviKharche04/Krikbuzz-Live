@@ -42,10 +42,10 @@ export default function MatchCard({ match }) {
             <div className="flex items-center gap-2.5 min-w-0">
               <span
                 className="w-2.5 h-2.5 rounded-full shrink-0"
-                style={{ backgroundColor: match.teamA.color }}
+                style={{ backgroundColor: match.teamA?.color || '#38bdf8' }}
               />
               <span className="font-semibold text-white truncate">
-                {inn1 ? inn1.battingTeam : match.teamA.name}
+                {inn1 ? inn1.battingTeam : match.teamA?.name || 'Team A'}
               </span>
             </div>
             <span className="font-mono tabular-nums text-sm font-bold text-slate-100 shrink-0">
@@ -57,14 +57,14 @@ export default function MatchCard({ match }) {
             <div className="flex items-center gap-2.5 min-w-0">
               <span
                 className="w-2.5 h-2.5 rounded-full shrink-0"
-                style={{ backgroundColor: match.teamB.color }}
+                style={{ backgroundColor: match.teamB?.color || '#ef4444' }}
               />
               <span className="font-semibold text-slate-300 truncate">
                 {inn2
                   ? inn2.battingTeam
                   : inn1
                     ? inn1.bowlingTeam
-                    : match.teamB.name}
+                    : match.teamB?.name || 'Team B'}
               </span>
             </div>
             <span className="font-mono tabular-nums text-sm font-bold text-slate-200 shrink-0">
