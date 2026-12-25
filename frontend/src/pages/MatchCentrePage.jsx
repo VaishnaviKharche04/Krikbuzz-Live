@@ -475,7 +475,7 @@ export default function MatchCentrePage() {
                         {ball.commentarySource === 'ai' ? (
                           <span className="inline-flex items-center gap-1 text-turf-400 font-medium">
                             <Sparkles className="w-2.5 h-2.5" />
-                            Gemini AI Commentary
+                            Groq AI Commentary
                           </span>
                         ) : ball.commentarySource === 'template' ? (
                           <span>Factual Feed Commentary</span>

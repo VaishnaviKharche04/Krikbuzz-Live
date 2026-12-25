@@ -4,7 +4,7 @@ services:
     runtime: node
     plan: free
     rootDir: backend
-    buildCommand: npm install
+    buildCommand: npm ci --omit=dev
     startCommand: npm start
     healthCheckPath: /api/health
     autoDeploy: true
@@ -21,10 +21,10 @@ services:
         value: 7d
       - key: CLIENT_ORIGINS
         sync: false
-      - key: GEMINI_API_KEY
+      - key: GROQ_API_KEY
         sync: false
-      - key: GEMINI_MODEL
-        value: gemini-2.5-flash
+      - key: GROQ_MODEL
+        value: openai/gpt-oss-20b
       - key: ADMIN_NAME
         value: Krikbuzz Admin
       - key: ADMIN_EMAIL

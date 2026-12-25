@@ -158,7 +158,7 @@ export default function AdminDashboardPage() {
           <div className="card-surface p-4 space-y-1">
             <span className="text-[11px] text-slate-500 flex items-center gap-1">
               <Sparkles className="w-3.5 h-3.5 text-turf-400" />
-              Gemini AI
+              Groq AI
             </span>
             <div
               className={`text-sm font-bold ${

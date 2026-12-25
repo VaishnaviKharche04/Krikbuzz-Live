@@ -210,7 +210,7 @@ export default function HomePage() {
           <div className="w-9 h-9 rounded-lg bg-sky-500/15 border border-sky-500/30 flex items-center justify-center text-sky-300">
             <Sparkles className="w-4 h-4" />
           </div>
-          <h3 className="text-sm font-bold text-white">Grounded Gemini AI</h3>
+          <h3 className="text-sm font-bold text-white">Grounded Groq AI</h3>
           <p className="text-xs text-slate-400 leading-relaxed">
             Async ball commentary, fail-safe chat moderation, and Ask the Match powered strictly by
             verified statistics computed from MongoDB.

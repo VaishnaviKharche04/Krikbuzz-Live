@@ -37,6 +37,8 @@ const config = {
   clientOrigins: parseOrigins(process.env.CLIENT_ORIGINS),
   geminiApiKey: (process.env.GEMINI_API_KEY || '').trim(),
   geminiModel: (process.env.GEMINI_MODEL || 'gemini-2.5-flash').trim(),
+  groqApiKey: (process.env.GROQ_API_KEY || '').trim(),
+  groqModel: (process.env.GROQ_MODEL || 'openai/gpt-oss-20b').trim(),
   adminName: (process.env.ADMIN_NAME || 'Match Admin').trim(),
   adminEmail: (process.env.ADMIN_EMAIL || '').trim().toLowerCase(),
   adminPassword: process.env.ADMIN_PASSWORD || '',

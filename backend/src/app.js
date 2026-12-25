@@ -31,7 +31,9 @@ function createApp() {
         if (!config.isProduction && /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(normalized)) {
           return callback(null, true);
         }
-        return callback(new Error(`Origin ${origin} is not allowed by CORS policy.`));
+        const corsErr = new Error(`Origin ${origin} is not allowed by CORS policy.`);
+        corsErr.status = 403;
+        return callback(corsErr);
       },
       credentials: true,
       methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],

@@ -103,7 +103,7 @@ export default function AskAiPanel({ matchId }) {
             {item.role === 'assistant' && item.source && item.source !== 'info' && (
               <span className="inline-block mt-1.5 text-[10px] uppercase tracking-wide text-slate-500">
                 {item.source === 'ai-grounded'
-                  ? 'Gemini • Verified Match Stats'
+                  ? 'Groq AI • Verified Match Stats'
                   : item.source === 'verified-stats'
                     ? 'Verified DB Stats'
                     : item.source === 'grounded-refusal'

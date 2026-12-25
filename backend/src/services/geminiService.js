@@ -20,12 +20,50 @@ function setCustomProvider(provider) {
 }
 
 function isGeminiConfigured() {
-  return Boolean(customModelFactory || config.geminiApiKey);
+  return Boolean(customModelFactory || config.groqApiKey || config.geminiApiKey);
 }
 
-function getModel(systemInstruction) {
+function createGroqModel(systemInstruction, modelOverride = null) {
+  return {
+    async generateContent(prompt) {
+      const messages = [];
+      if (systemInstruction) {
+        messages.push({ role: 'system', content: systemInstruction });
+      }
+      messages.push({ role: 'user', content: String(prompt) });
+
+      const res = await fetch('https://api.groq.com/openai/v1/chat/completions', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${config.groqApiKey}`,
+        },
+        body: JSON.stringify({
+          model: modelOverride || config.groqModel,
+          messages,
+          temperature: 0.3,
+          max_tokens: 1000,
+        }),
+      });
+
+      if (!res.ok) {
+        const body = await res.text().catch(() => '');
+        throw new Error(`Groq API error ${res.status}: ${body.slice(0, 160)}`);
+      }
+
+      const data = await res.json();
+      const text = data?.choices?.[0]?.message?.content || '';
+      return { response: { text: () => text } };
+    },
+  };
+}
+
+function getModel(systemInstruction, modelOverride = null) {
   if (customModelFactory) {
     return customModelFactory({ systemInstruction });
+  }
+  if (config.groqApiKey) {
+    return createGroqModel(systemInstruction, modelOverride);
   }
   if (!config.geminiApiKey) {
     return null;
@@ -117,7 +155,7 @@ async function generateBallCommentary(ball) {
     const result = await withTimeout(
       model.generateContent(`Describe this single cricket delivery:\n${JSON.stringify(factPayload)}`),
       7000,
-      'Gemini commentary'
+      'Groq commentary'
     );
     const text = (result?.response?.text?.() || '').replace(/\s+/g, ' ').trim();
     if (!text) {
@@ -149,11 +187,12 @@ async function moderateChatMessage(text) {
   }
 
   const model = getModel(
-    'You are a strict chat moderator for a public live cricket match centre. Classify whether the user message is safe to publish. Block hate speech, slurs, profanity, harassment, personal attacks, threats, sexually explicit content, self-harm, scams, or spam. Allow normal sports banter, cheers, predictions, and respectful criticism of play. Respond with ONLY compact JSON: {"allowed":true,"reason":""} or {"allowed":false,"reason":"short reason"}.'
+    'You are a strict chat moderator for a public live cricket match centre. Classify whether the user message is safe to publish. Block hate speech, slurs, profanity, harassment, personal attacks, threats, sexually explicit content, self-harm, scams, or spam. Allow normal sports banter, cheers, predictions, and respectful criticism of play. Respond with ONLY compact JSON: {"allowed":true,"reason":""} or {"allowed":false,"reason":"short reason"}.',
+    'openai/gpt-oss-safeguard-20b'
   );
 
   if (!model) {
-    const err = new Error('AI moderation service is unavailable (GEMINI_API_KEY not configured).');
+    const err = new Error('AI moderation service is unavailable (GROQ_API_KEY not configured).');
     err.serviceUnavailable = true;
     throw err;
   }
@@ -162,7 +201,7 @@ async function moderateChatMessage(text) {
     const result = await withTimeout(
       model.generateContent(`Classify this fan chat message:\n${JSON.stringify({ text })}`),
       6500,
-      'Gemini moderation'
+      'Groq moderation'
     );
     const raw = (result?.response?.text?.() || '').trim();
     const jsonMatch = raw.match(/\{[\s\S]*\}/);
@@ -178,7 +217,7 @@ async function moderateChatMessage(text) {
       reason: parsed.allowed
         ? ''
         : String(parsed.reason || 'Message flagged as inappropriate.').slice(0, 180),
-      source: 'gemini',
+      source: config.groqApiKey ? 'groq' : 'gemini',
     };
   } catch (err) {
     console.error('[ai] Moderation failed closed:', err.message);
@@ -215,7 +254,7 @@ Rules:
     const result = await withTimeout(
       model.generateContent(prompt),
       8000,
-      'Gemini ask-the-match'
+      'Groq ask-the-match'
     );
     const text = (result?.response?.text?.() || '').trim();
     if (!text) {

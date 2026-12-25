@@ -18,7 +18,7 @@ export default function Footer() {
           <Link to="/leaderboard" className="hover:text-turf-400 transition-colors">
             Leaderboard
           </Link>
-          <span>React • Node • WebSockets • MongoDB • Gemini</span>
+          <span>React • Node • WebSockets • MongoDB • Groq AI</span>
         </div>
       </div>
     </footer>

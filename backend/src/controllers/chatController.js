@@ -98,7 +98,7 @@ async function postChatMessage(req, res, next) {
       userName: req.user.name,
       userRole: req.user.role,
       text,
-      moderationSource: moderation.source || 'gemini',
+      moderationSource: moderation.source || 'groq',
       createdAt: new Date(),
     });
 

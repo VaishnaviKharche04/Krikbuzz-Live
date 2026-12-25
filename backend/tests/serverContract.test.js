@@ -427,6 +427,37 @@ test('50 simultaneous WebSocket clients + forced mid-replay race condition test'
     )
   );
   const actualAll = reconnecting.messages.filter((m) => m.type === 'ball').map((m) => m.seq);
+  assert.equal(actualAll.length, expectedAll.length);
   assert.deepEqual(actualAll, expectedAll);
   reconnecting.ws.close();
+});
+
+test('CORS allows configured origins preflight and rejects unauthorized origins with 403', async () => {
+  const config = require('../src/config/env');
+  const prevOrigins = [...config.clientOrigins];
+  const prevProd = config.isProduction;
+  try {
+    config.clientOrigins = ['https://krikbuzz-live.vercel.app'];
+    config.isProduction = true;
+
+    const preflight = await request(baseUrl)
+      .options('/api/matches/demo/predictions')
+      .set('Origin', 'https://krikbuzz-live.vercel.app')
+      .set('Access-Control-Request-Method', 'POST')
+      .set('Access-Control-Request-Headers', 'Authorization,Content-Type')
+      .expect(204);
+    assert.equal(
+      preflight.headers['access-control-allow-origin'],
+      'https://krikbuzz-live.vercel.app'
+    );
+
+    const blocked = await request(baseUrl)
+      .get('/api/health')
+      .set('Origin', 'https://evil.example.com')
+      .expect(403);
+    assert.match(blocked.body.error, /CORS/i);
+  } finally {
+    config.clientOrigins = prevOrigins;
+    config.isProduction = prevProd;
+  }
 });

@@ -31,8 +31,8 @@ const chatMessageSchema = new mongoose.Schema(
     },
     moderationSource: {
       type: String,
-      enum: ['gemini', 'policy'],
-      default: 'gemini',
+      enum: ['groq', 'gemini', 'policy'],
+      default: 'groq',
     },
     createdAt: {
       type: Date,
